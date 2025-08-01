@@ -1,0 +1,534 @@
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(49, 2, 72, 0.2);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgb(138, 43, 226);
+    border-radius: 10px;
+    border: 3px solid rgb(49, 2, 72);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgb(195, 177, 225);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 30px;
+    background-color: rgb(49, 2, 72);
+    color: rgb(248, 248, 248);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(138, 43, 226, 0.1) 0%, transparent 70%),
+                repeating-linear-gradient(45deg, rgba(74, 9, 80, 0.05) 0, rgba(74, 9, 80, 0.05) 10px, transparent 10px, transparent 20px);
+    opacity: 0.8;
+    z-index: -1;
+}
+
+.container {
+    background: linear-gradient(135deg, rgb(230, 230, 250) 0%, rgb(59, 26, 97) 100%);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    max-width: 850px;
+    width: 100%;
+    text-align: center;
+    animation: fadeIn 0.8s ease-out;
+    color: rgb(51, 51, 51);
+    border: 2px solid rgb(74, 9, 80);
+    position: relative;
+    overflow: hidden;
+}
+
+.container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 15px;
+    box-shadow: inset 0 0 25px rgba(230, 230, 250, 0.5);
+    pointer-events: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    color: rgb(46, 1, 25);
+    margin-bottom: 20px;
+    font-size: 3.2em;
+    font-weight: 700;
+    text-shadow: 0 0 12px rgb(75, 20, 47),
+                 0 0 25px rgb(75, 20, 47),
+                 0 0 40px rgb(75, 20, 47);
+    animation: pulseGlow 2s infinite alternate ease-in-out;
+}
+
+@keyframes pulseGlow {
+    from { text-shadow: 0 0 10px rgb(227, 150, 247), 0 0 20px rgb(227, 150, 247); }
+    to { text-shadow: 0 0 15px rgb(227, 150, 247), 0 0 30px rgb(227, 150, 247), 0 0 45px rgb(227, 150, 247); }
+}
+
+p {
+    margin-bottom: 30px;
+    line-height: 1.7;
+    font-size: 1.15em;
+    color: rgb(51, 51, 51);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 40px;
+    padding: 30px;
+    border: 2px dashed rgb(195, 177, 225);
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.7);
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.5), 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Drag and Drop Zone Styling */
+.drop-zone {
+    border: 3px dashed rgb(138, 43, 226);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    background-color: rgba(230, 230, 250, 0.5);
+    color: rgb(51, 51, 51);
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.drop-zone:hover {
+    background-color: rgba(230, 230, 250, 0.7);
+    border-color: rgb(46, 1, 25);
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.drop-zone.highlight {
+    background-color: rgba(230, 230, 250, 0.9);
+    border-color: rgb(255, 105, 180);
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+}
+
+.drop-zone p {
+    margin: 5px 0;
+    color: rgb(51, 51, 51);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.drop-zone input[type="file"] {
+    opacity: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+    z-index: 10;
+    max-width: unset;
+}
+
+input[type="file"] {
+    border: 2px solid rgb(195, 177, 225);
+    padding: 15px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 400px;
+    background-color: rgb(255, 255, 255);
+    cursor: pointer;
+    font-size: 1.05em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    color: rgb(51, 51, 51);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+input[type="file"]:hover {
+    border-color: rgb(138, 43, 226);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* File type hint below file input */
+.file-type-hint {
+    font-size: 0.95em;
+    color: rgb(74, 9, 80);
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+/* Language selection styles */
+.language-selection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.language-selection label {
+    font-size: 1.1em;
+    font-weight: 500;
+    color: rgb(51, 51, 51);
+}
+
+.language-selection select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid rgb(195, 177, 225);
+    border-radius: 8px;
+    background-color: rgb(255, 255, 255);
+    color: rgb(51, 51, 51);
+    font-size: 1em;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='rgb(138, 43, 226)'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 20px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.language-selection select:hover {
+    border-color: rgb(138, 43, 226);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* NEW: Summarization option styling */
+.summarization-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px; /* Space between label and radio group */
+    margin-bottom: 30px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.summarization-option label:first-child { /* The "Output Text:" label */
+    font-size: 1.1em;
+    font-weight: 500;
+    color: rgb(51, 51, 51);
+    margin-bottom: 5px;
+}
+
+.summarization-option > div { /* Container for each radio button and its label */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%; /* Take full width of parent */
+    justify-content: center;
+}
+
+.summarization-option input[type="radio"] {
+    /* Custom radio button styling */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgb(138, 43, 226); /* Dark lavender border */
+    border-radius: 50%;
+    background-color: rgb(255, 255, 255);
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.summarization-option input[type="radio"]::before {
+    content: '';
+    display: block;
+    width: 10px;
+    height: 10px;
+    background-color: rgb(46, 1, 25); /* Deep pink inner circle */
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0); /* Hidden by default */
+    transition: transform 0.2s ease;
+}
+
+.summarization-option input[type="radio"]:checked::before {
+    transform: translate(-50%, -50%) scale(1); /* Show inner circle when checked */
+}
+
+.summarization-option input[type="radio"]:checked {
+    border-color: rgb(46, 1, 25); /* Deep pink border when checked */
+}
+
+.summarization-option input[type="radio"] + label { /* Label next to radio button */
+    font-size: 1.05em;
+    color: rgb(51, 51, 51);
+    cursor: pointer;
+}
+
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+button {
+    background: linear-gradient(to right, rgb(138, 43, 226), rgb(195, 177, 225));
+    color: rgb(248, 248, 248);
+    padding: 16px 35px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    flex-grow: 1;
+    min-width: 200px;
+}
+
+button:hover {
+    background: linear-gradient(to right, rgb(195, 177, 225), rgb(138, 43, 226));
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Focus styles for accessibility and visual feedback */
+input:focus,
+button:focus,
+textarea:focus,
+audio:focus,
+select:focus {
+    outline: 2px solid rgb(255, 105, 180);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px rgba(255, 105, 180, 0.3);
+}
+
+
+#loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-top: 40px;
+    color: rgb(248, 248, 248);
+    font-size: 1.2em;
+}
+
+#loading p {
+    color: rgb(248, 248, 248);
+    font-weight: 500;
+    animation: fadeText 2s infinite alternate;
+}
+
+@keyframes fadeText {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+}
+
+.spinner {
+    border: 6px solid rgba(255, 255, 255, 0.3);
+    border-top: 6px solid rgb(255, 20, 147);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+#result {
+    margin-top: 50px;
+    border-top: 2px solid rgb(195, 177, 225);
+    padding-top: 35px;
+    text-align: left;
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    color: rgb(138, 43, 226);
+    margin-bottom: 20px;
+    font-size: 2em;
+    font-weight: 600;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+#extractedText {
+    width: calc(100% - 24px);
+    padding: 15px;
+    margin-top: 15px;
+    border: 2px solid rgb(195, 177, 225);
+    border-radius: 10px;
+    font-size: 1.05em;
+    resize: vertical;
+    min-height: 200px;
+    box-sizing: border-box;
+    background-color: rgb(255, 255, 255);
+    color: rgb(51, 51, 51);
+    line-height: 1.6;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Buttons for Copy Text, Download Text, and New Upload */
+.result-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.result-actions button {
+    padding: 10px 20px;
+    font-size: 1em;
+    min-width: unset;
+}
+
+#audioPlayer {
+    width: 100%;
+    margin-top: 30px;
+    filter: hue-rotate(280deg) saturate(180%) brightness(120%);
+    border-radius: 8px;
+    outline: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.3s ease;
+}
+
+#audioPlayer:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.error-message {
+    color: rgb(220, 53, 69);
+    font-weight: bold;
+    margin-top: 20px;
+    background-color: rgba(255, 220, 220, 0.9);
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid rgb(220, 53, 69);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    .container {
+        padding: 25px;
+        border-radius: 10px;
+    }
+    h1 {
+        font-size: 2.5em;
+    }
+    p {
+        font-size: 1em;
+    }
+    form {
+        padding: 20px;
+        gap: 15px;
+    }
+    .file-type-hint,
+    .language-selection,
+    .summarization-option { /* NEW: Smaller width for responsiveness */
+        max-width: none;
+        width: 100%;
+    }
+    .button-group button {
+        width: 100%;
+        min-width: unset;
+    }
+    button {
+        padding: 12px 25px;
+        font-size: 1.1em;
+    }
+    .spinner {
+        width: 45px;
+        height: 45px;
+        border-width: 5px;
+    }
+    #result {
+        padding: 20px;
+    }
+    h2 {
+        font-size: 1.8em;
+    }
+    #extractedText {
+        min-height: 150px;
+    }
+    .result-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2em;
+    }
+    p {
+        font-size: 0.9em;
+    }
+    input[type="file"] {
+        padding: 10px;
+    }
+    button {
+        font-size: 1em;
+    }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talk Docs: Smart Document & Image Speech Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Talk Docs: Your Document & Image Speech Assistant</h1>
+        <p>Upload your document (PDF, JPG, PNG, DOCX, CSV, TXT) and I'll convert its text into natural-sounding speech for you!</p>
+
+        <form id="uploadForm" enctype="multipart/form-data">
+            <div id="dropZone" class="drop-zone">
+                <p class="drop-zone-text">Drag & Drop your file here</p>
+                <p class="drop-zone-text">- OR -</p>
+                <input type="file" id="fileInput" name="file" accept=".pdf, .jpg, .jpeg, .png, .docx, .csv, .txt">
+            </div>
+            <span class="file-type-hint">Supported formats: PDF, JPG, PNG, DOCX, CSV, TXT</span>
+            
+            <div class="language-selection">
+                <label for="targetLanguage">Translate and Speak In:</label>
+                <select id="targetLanguage" name="target_language">
+                    {% for code, name in languages.items() %}
+                    <option value="{{ code }}" {% if code == 'en' %}selected{% endif %}>{{ name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- NEW: Summarization Option -->
+            <div class="summarization-option">
+                <label>Output Text:</label>
+                <div>
+                    <input type="radio" id="fullText" name="summarize_option" value="full" checked>
+                    <label for="fullText">Full Text</label>
+                </div>
+                <div>
+                    <input type="radio" id="summarizedText" name="summarize_option" value="summary">
+                    <label for="summarizedText">Summarized Text</label>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" id="uploadButton">Process Document</button>
+            </div>
+        </form>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Processing your document... This might take a moment.</p>
+        </div>
+
+        <div id="result" class="hidden">
+            <h2>Extracted Text:</h2>
+            <textarea id="extractedText" rows="10" readonly></textarea>
+            
+            <div class="result-actions">
+                <button id="copyTextButton">Copy Text</button>
+                <button id="downloadTextButton">Download Text</button>
+                <button id="newUploadButton">New Upload</button>
+            </div>
+
+            <h2>Listen Here:</h2>
+            <audio id="audioPlayer" controls></audio>
+            <p id="errorResult" class="error-message hidden"></p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
